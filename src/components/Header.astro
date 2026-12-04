@@ -60,9 +60,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .bar { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
   .brand { display: flex; align-items: center; flex: none; }
   .logo { height: 46px; width: auto; }
-  .nav ul { display: flex; gap: clamp(1rem, 1.8vw, 1.9rem); list-style: none; margin: 0; padding: 0; }
+  .nav ul { display: flex; gap: clamp(0.8rem, 1.15vw, 1.5rem); list-style: none; margin: 0; padding: 0; }
   .nav a {
-    font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
     text-decoration: none; color: rgba(244, 230, 210, 0.82); position: relative; padding-block: 0.4rem;
   }
   .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--gold); transform: scaleX(0); transition: transform 0.4s var(--ease); }
@@ -71,7 +71,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .actions { display: flex; align-items: center; gap: 0.6rem; }
   .btn-sm { min-height: 44px; padding: 0.6rem 1.15rem; font-size: var(--fs-label); }
   .burger { display: none; background: none; border: 1px solid var(--line); border-radius: 50%; width: 46px; height: 46px; place-items: center; cursor: pointer; color: var(--cream); }
-  @media (max-width: 1080px) {
+  @media (max-width: 1199px) {
     .nav { display: none; }
     .burger { display: grid; }
   }

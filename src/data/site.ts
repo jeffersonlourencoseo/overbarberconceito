@@ -71,7 +71,7 @@ export const nav = [
   { href: '/', label: 'Início' },
   { href: '/quem-somos/', label: 'Quem somos' },
   { href: '/servicos/', label: 'Serviços' },
-  { href: '/pacotes/', label: 'Pacotes' },
+  { href: '/pacotes/', label: 'Assinaturas / Pacotes' },
   { href: '/dia-do-noivo/', label: 'Dia do Noivo' },
   { href: '/avaliacoes/', label: 'Avaliações' },
   { href: '/galeria-de-fotos/', label: 'Galeria' },

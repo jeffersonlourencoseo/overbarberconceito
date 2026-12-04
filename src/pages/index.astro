@@ -6,6 +6,7 @@ import ReviewCard from '../components/ReviewCard.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Subscriptions from '../components/Subscriptions.astro';
 import { site } from '../data/site';
 import { services, packages, groomPackages, brl } from '../data/services';
 import { reviews } from '../data/reviews';
@@ -171,6 +172,14 @@ const experience = [
     <div class="container">
       <header class="sec-head reveal">
         <div>
+          <p class="eyebrow">Assinaturas / Pacotes</p>
+          <h2>Over Club, <em class="accent">o nosso clube.</em></h2>
+        </div>
+        <p class="lead">Assinaturas mensais de cabelo ou barba para quem quer manter o visual sempre em dia, com benefícios exclusivos.</p>
+      </header>
+      <Subscriptions />
+      <header class="sec-head sec-head--next reveal">
+        <div>
           <p class="eyebrow">Pacotes Over</p>
           <h2>Experiências <em class="accent">completas.</em></h2>
         </div>
@@ -189,7 +198,7 @@ const experience = [
           </article>
         ))}
       </div>
-      <div class="center" style="margin-top:2.5rem"><a class="btn btn-ghost" href="/pacotes/">Todos os pacotes</a></div>
+      <div class="center" style="margin-top:2.5rem"><a class="btn btn-ghost" href="/pacotes/">Todas as assinaturas e pacotes</a></div>
     </div>
   </section>
 
@@ -370,6 +379,7 @@ const experience = [
   @media (min-width: 900px) { .sec-head { grid-template-columns: 1.1fr 1fr; } }
   .sec-head h2 { margin: 0; }
   .sec-head .lead { margin: 0; }
+  .sec-head--next { margin-top: clamp(3.5rem, 8vw, 6rem); }
 
   /* SERVIÇOS */
   .svc-grid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 265px), 1fr)); }

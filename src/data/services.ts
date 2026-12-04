@@ -334,6 +334,42 @@ export const packages: { slug: string; name: string; includes: string; price: nu
   },
 ];
 
+// Over Club: assinaturas mensais (dados das artes enviadas pelo cliente).
+export const subscriptionTerms = [
+  'Todos os planos garantem benefícios exclusivos.',
+  'Os planos contemplam os serviços de cabelo ou barba.',
+  'Permanência mínima de 3 meses e máxima de 12 meses.',
+];
+
+export const subscriptions: { slug: string; name: string; includes: string; price: number; badge?: string; description: string; items: string[]; highlight?: boolean }[] = [
+  {
+    slug: 'over-club-bronze',
+    name: 'Pack Bronze',
+    includes: '3 serviços de cabelo ou barba',
+    price: 189,
+    description: 'A porta de entrada do Over Club para manter o visual em dia.',
+    items: ['3 serviços de cabelo ou barba', 'Necessaire da Falcon'],
+  },
+  {
+    slug: 'over-club-prata',
+    name: 'Pack Prata',
+    includes: '5 serviços de cabelo ou barba',
+    price: 299,
+    description: 'Mais folga no mês, com serviço para convidado e desconto nos extras.',
+    items: ['5 serviços de cabelo ou barba', '1 serviço para convidado por mês', 'Desconto em serviços extras', 'Necessaire da Falcon'],
+  },
+  {
+    slug: 'over-club-ouro',
+    name: 'Pack Ouro',
+    includes: 'Cabelo ou barba ilimitado',
+    price: 499,
+    badge: 'Ilimitado',
+    description: 'Para aparecer sempre que sentir necessidade, e ainda levar quem você gosta.',
+    items: ['Cabelo ou barba ilimitado', 'Todos os benefícios dos planos anteriores', '3 serviços para convidados por mês', '1 voucher de botox semestral', 'Voucher de jantar de casal semestral'],
+    highlight: true,
+  },
+];
+
 export const groomPackages = [
   {
     slug: 'dia-do-noivo-essence',

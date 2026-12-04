@@ -6,13 +6,15 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import FaqList from '../components/FaqList.astro';
-import { packages, groomPackages, brl } from '../data/services';
-import { site } from '../data/site';
+import Subscriptions from '../components/Subscriptions.astro';
+import { packages, groomPackages, subscriptions, brl } from '../data/services';
+import { site, SITE_URL } from '../data/site';
 import { img } from '../data/images';
 import { faqSchema, BUSINESS_ID } from '../lib/schema';
 
-const crumbs = [{ name: 'Início', href: '/' }, { name: 'Pacotes', href: '/pacotes/' }];
+const crumbs = [{ name: 'Início', href: '/' }, { name: 'Assinaturas / Pacotes', href: '/pacotes/' }];
 const pkFaq = [
+  { q: 'Como funciona a assinatura Over Club?', a: 'São planos mensais de cabelo ou barba: Pack Bronze com 3 serviços por R$ 189, Pack Prata com 5 serviços por R$ 299 e Pack Ouro ilimitado por R$ 499. A permanência é de no mínimo 3 e no máximo 12 meses.' },
   { q: 'Quem pode usar a Over First Experience?', a: 'É exclusiva para quem vai à Over Barber Conceito pela primeira vez: corte + barba por R$ 135. Basta informar no agendamento ou pelo WhatsApp.' },
   { q: 'O que é a ozonioterapia do Over Essence?', a: 'É a hidratação capilar com ozônio, que higieniza o couro cabeludo, ajuda no controle da oleosidade e fortalece os fios. No Over Essence ela vem junto com corte e barba.' },
   { q: 'O que está incluso no Open Barber?', a: 'O Open Barber custa R$ 500 e reúne 10 serviços: no cabelo, corte, selagem, camuflagem e hidratação com ozonioterapia; na barba, barboterapia e camuflagem; no rosto, limpeza facial, sobrancelha e depilação nasal e auricular.' },
@@ -20,19 +22,22 @@ const pkFaq = [
 const offers = {
   '@context': 'https://schema.org',
   '@type': 'OfferCatalog',
-  name: 'Pacotes Over Barber Conceito',
+  name: 'Assinaturas e pacotes Over Barber Conceito',
   provider: { '@id': BUSINESS_ID },
-  itemListElement: [...packages, ...groomPackages].map((p) => ({ '@type': 'Offer', name: p.name, price: p.price.toFixed(2), priceCurrency: 'BRL', description: p.description, url: site.booking })),
+  itemListElement: [
+    ...subscriptions.map((p) => ({ '@type': 'Offer', name: `Over Club ${p.name} (assinatura mensal)`, price: p.price.toFixed(2), priceCurrency: 'BRL', description: p.description, url: `${SITE_URL}/pacotes/#${p.slug}` })),
+    ...[...packages, ...groomPackages].map((p) => ({ '@type': 'Offer', name: p.name, price: p.price.toFixed(2), priceCurrency: 'BRL', description: p.description, url: site.booking })),
+  ],
 };
 ---
 <Base
-  title="Pacotes de Corte, Barba e Cuidados | Over Barber Conceito"
-  description="Pacotes Over: First (corte + barba R$ 135), Essence com ozonioterapia (R$ 197), Select com unhas (R$ 267), Privilege (R$ 297) e Open Barber com 10 serviços (R$ 500). Meireles, Fortaleza."
+  title="Assinaturas e Pacotes de Barbearia | Over Barber Conceito"
+  description="Assinatura de barbearia no Meireles: Over Club a partir de R$ 189 por mês, com plano ilimitado. Veja também os pacotes de corte, barba e cuidados."
   breadcrumbs={crumbs}
   schema={[offers, faqSchema(pkFaq)]}
 >
   <PageHero
-    eyebrow="Pacotes Over"
+    eyebrow="Assinaturas / Pacotes"
     title="Experiências <em>completas</em>, num só horário."
     lead="Combos criados para quem quer sair pronto: cabelo, barba, tratamento capilar e unhas, com a hospitalidade Over e valet gratuito."
     image="barba-e-cuidados-masculinos"
@@ -40,8 +45,16 @@ const offers = {
     crumbs={crumbs}
   />
 
-  <section class="section">
+  <section class="section" id="assinaturas">
     <div class="container">
+      <header class="center reveal" style="margin-bottom:2.5rem"><p class="eyebrow">Assinaturas</p><h2>Over <span class="script" style="font-size:1.2em">Club</span></h2><p class="lead" style="margin-inline:auto">Planos mensais de cabelo ou barba, com benefícios exclusivos.</p></header>
+      <Subscriptions />
+    </div>
+  </section>
+
+  <section class="section section--tight" id="pacotes-over">
+    <div class="container">
+      <header class="center reveal" style="margin-bottom:2.5rem"><p class="eyebrow">Pacotes</p><h2>Pacotes Over</h2></header>
       <div class="pk-grid">
         {packages.map((p, i) => (
           <article class:list={['pk reveal', `reveal-d${i % 3}`, { hl: p.highlight }]} id={p.slug}>
@@ -77,7 +90,7 @@ const offers = {
 
   <section class="section">
     <div class="narrow">
-      <header class="center reveal"><p class="eyebrow">Dúvidas</p><h2>Sobre os pacotes</h2></header>
+      <header class="center reveal"><p class="eyebrow">Dúvidas</p><h2>Sobre assinaturas e pacotes</h2></header>
       <FaqList items={pkFaq} openFirst />
     </div>
   </section>

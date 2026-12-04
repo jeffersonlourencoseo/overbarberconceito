@@ -1,6 +1,6 @@
 import { site, SITE_URL } from '../data/site';
 import { reviews } from '../data/reviews';
-import { services, packages, groomPackages } from '../data/services';
+import { services, packages, groomPackages, subscriptions } from '../data/services';
 
 export const BUSINESS_ID = `${SITE_URL}/#barbearia`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -65,6 +65,16 @@ export const businessSchema = () => ({
           itemOffered: { '@type': 'Service', name: i.name, url: abs(`/servicos/${s.slug}/`) },
         })),
       })),
+      {
+        '@type': 'OfferCatalog',
+        name: 'Assinaturas Over Club (mensais)',
+        itemListElement: subscriptions.map((p) => ({
+          '@type': 'Offer',
+          price: p.price.toFixed(2),
+          priceCurrency: 'BRL',
+          itemOffered: { '@type': 'Service', name: `Over Club ${p.name}`, url: abs('/pacotes/') },
+        })),
+      },
       {
         '@type': 'OfferCatalog',
         name: 'Pacotes Over',
