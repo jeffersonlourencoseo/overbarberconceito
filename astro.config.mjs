@@ -21,7 +21,8 @@ export default defineConfig({
         else if (/servicos|pacotes|dia-do-noivo|barbearia-/.test(u)) { item.priority = 0.9; item.changefreq = 'monthly'; }
         else if (/politica|termos/.test(u)) { item.priority = 0.2; item.changefreq = 'yearly'; }
         else { item.priority = 0.7; item.changefreq = 'monthly'; }
-        item.lastmod = new Date().toISOString();
+        // Sem lastmod: antes todas as páginas levavam a data do build, o que o Google aprende a ignorar.
+        delete item.lastmod;
         return item;
       },
     }),
