@@ -5,6 +5,7 @@ import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import FaqList from '../../components/FaqList.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import { posts } from '../../data/posts';
 import ReviewCard from '../../components/ReviewCard.astro';
 import { services, getService, brl } from '../../data/services';
 import { reviews } from '../../data/reviews';
@@ -23,6 +24,14 @@ const crumbs = [
   { name: s.short, href: `/servicos/${s.slug}/` },
 ];
 const related = s.related.map(getService);
+// Artigos do blog que alimentam cada serviço (link nos dois sentidos).
+const articleSlugs: Record<string, string[]> = {
+  'corte-masculino': ['de-quanto-em-quanto-tempo-cortar-cabelo-masculino', 'quanto-custa-corte-e-barba-em-fortaleza', 'como-escolher-barbearia-em-fortaleza'],
+  'barba-e-barboterapia': ['barboterapia-o-que-e-beneficios', 'quanto-custa-corte-e-barba-em-fortaleza'],
+  'camuflagem-de-fios-brancos': ['camuflagem-de-fios-brancos-como-funciona'],
+  'coloracao-e-luzes': ['platinado-masculino-cuidados-retoque-e-preco'],
+};
+const articles = (articleSlugs[s.slug] ?? []).map((slug) => posts.find((x) => x.slug === slug)).filter(Boolean) as typeof posts;
 // Avaliações que citam serviços relacionados (quando houver)
 const kw: Record<string, RegExp> = {
   'corte-masculino': /corte|tesoura/i,
@@ -125,6 +134,19 @@ const rv = reviews.filter((r) => kw[s.slug].test(`${r.service ?? ''} ${r.text}`)
           </a>
         ))}
       </div>
+      {articles.length > 0 && (
+        <>
+          <p class="eyebrow" style="margin-top:2.2rem">Leia também</p>
+          <div class="rel">
+            {articles.map((a) => (
+              <a href={`/blog/${a.slug}/`} class="rel-card no-img">
+                <span><strong>{a.title}</strong><small>{a.readTime} de leitura</small></span>
+                <Icon name="arrow" />
+              </a>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   </section>
 
