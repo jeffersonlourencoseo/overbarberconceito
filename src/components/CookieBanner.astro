@@ -51,7 +51,8 @@ const { ga4, metaPixel } = site.analytics;
           ad_personalization: c.marketing ? 'granted' : 'denied'
         });
       }
-      if (ga4 && c.analytics && !loaded.ga) {
+      var isDev = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      if (ga4 && c.analytics && !loaded.ga && !isDev) {
         loaded.ga = 1;
         var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4; document.head.appendChild(s);
         gtag('js', new Date()); gtag('config', ga4, { anonymize_ip: true });
