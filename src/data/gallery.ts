@@ -13,6 +13,14 @@ const captions: Record<string, string> = {
   'barba-na-navalha-detalhes': 'Barba desenhada na navalha com cuidado nos detalhes',
   'antes-e-depois-corte-oculos': 'Antes e depois de corte masculino na Over Barber Conceito, em Fortaleza',
   'antes-e-depois-corte-masculino': 'Antes e depois de corte masculino com volume na Over Barber Conceito',
+  'corte-na-tesoura-preto-e-branco': 'Corte na tesoura em preto e branco na Over Barber Conceito, barbearia no Meireles',
+  'cliente-sorrindo-corte-e-barba': 'Cliente sorrindo com corte masculino e barba alinhada na Over Barber Conceito',
+  'cliente-de-perfil-corte-e-barba-espelhos': 'Cliente de perfil com corte e barba feitos na Over Barber Conceito, em Fortaleza',
+  'agende-pelo-site': 'Agende o seu horário direto pelo site da Over Barber Conceito',
+  'festas-de-fim-de-ano': 'Corte e barba em dia para as festas de fim de ano na Over Barber Conceito',
+  'cadeiras-do-salao': 'Cadeiras e bancada do salão da Over Barber Conceito, barbearia no Meireles',
+  'equipe-visual-renovado': 'Barbeiros atendendo clientes no salão da Over Barber Conceito',
+  'corte-jovem-penteado-lateral': 'Corte masculino jovem com lateral baixa e topo penteado na Over Barber Conceito',
 };
 
 export const galleryPhotos = Object.entries(files)
